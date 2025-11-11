@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diseño Estratégico - Dynamood</title>
+    
+    <!-- Metatags para SEO y redes sociales -->
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+
+    <meta name="description" content="Explora el enfoque de Diseño Estratégico de Dynamood, donde combinamos creatividad, tecnología y negocio.">
+    <meta property="og:title" content="Diseño Estratégico - Dynamood">
+    <meta property="og:description" content="Descubre cómo aplicamos el diseño estratégico para crear soluciones innovadoras y sostenibles.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://placehold.co/1200x630/2D436C/FFFFFF?text=DISEÑO+ESTRATÉGICO">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- Font Awesome para los iconos de la tabla -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="css/shared-styles.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Estilos adicionales o específicos para esta página pueden ir aquí */
+        .section-title {
+             font-family: 'Montserrat', sans-serif;
+             font-size: clamp(2.5rem, 6vw, 3.5rem);
+             font-weight: 700;
+             color: var(--dynamo-dark-gray);
+             line-height: 1.1;
+        }
+        .subsection-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: var(--dynamo-blue);
+        }
+
+        /* Estilos para las tarjetas DOFA con contenido oculto */
+        .dofa-cell {
+            background-color: white;
+            padding: 2rem;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .dofa-toggle-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+        }
+        .dofa-content {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.7s ease-out, opacity 0.7s ease-out;
+        }
+        .dofa-content.active-content {
+            max-height: 500px; /* Un valor suficientemente grande para el contenido */
+            opacity: 1;
+            transition: max-height 0.7s ease-in, opacity 0.7s ease-in;
+        }
+        .dofa-cell.card-active {
+            background-color: #f0f7ff; /* Fondo más claro cuando está activo */
+            box-shadow: 0 10px 20px rgba(45, 67, 108, 0.1);
+        }
+        /* Estilos para la nueva Matriz DOFA */
+        .dofa-quadrant-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 1px;
+            background-color: #e5e7eb; /* Color de las líneas divisorias */
+            border: 1px solid #e5e7eb;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+        }
+        .dofa-cell h3 {
+            font-size: 1.5rem; /* Ajuste de tamaño para el título del cuadrante */
+        }
+
+        /* Efecto Aurora Boreal */
+        .aurora-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 0; overflow: hidden; }
+        .aurora-bg::before, .aurora-bg::after {
+            content: ''; position: absolute; width: 100vw; height: 100vh;
+            background: radial-gradient(circle at center, rgba(45, 67, 108, 0.1) 0%, transparent 40%);
+            border-radius: 50%; opacity: 0.5; mix-blend-mode: screen;
+            animation: aurora-flow 25s infinite linear;
+        }
+        .aurora-bg::after {
+            background: radial-gradient(circle at center, rgba(70, 147, 208, 0.1) 0%, transparent 45%);
+            animation-name: aurora-flow-2; animation-duration: 35s;
+        }
+        @keyframes aurora-flow { 0% { transform: translate(-50%, -50%) rotate(0deg) scale(1.5); } 100% { transform: translate(-50%, -50%) rotate(360deg) scale(1.5); } }
+        @keyframes aurora-flow-2 { 0% { transform: translate(-50%, -50%) rotate(0deg) scale(1.8); } 100% { transform: translate(-50%, -50%) rotate(-360deg) scale(1.8); } }
+
+        /* Estilos para tablas */
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .custom-table th, .custom-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .custom-table th {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--dynamo-blue);
+            background-color: #f9fafb;
+        }
+
+
+        /* Estilos para tarjetas y componentes nuevos */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            border-left: 3px solid var(--dynamo-sky-blue);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            --dot-color: var(--dynamo-orange); /* Variable para el color del punto */
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -48px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--dot-color);
+        }
+
+        /* Estilos para la tabla de Benchmarking */
+        .comparison-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            overflow-x: auto;
+        }
+        
+        .bench-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .bench-table thead {
+            background: linear-gradient(135deg, var(--dynamo-blue) 0%, #1e3a5f 100%);
+            color: white;
+        }
+        
+        .bench-table th {
+            padding: 20px 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+        }
+        
+        .bench-table th:first-child {
+            text-align: left;
+            padding-left: 25px;
+        }
+        
+        .dynamood-header {
+            background: linear-gradient(135deg, var(--dynamo-purple) 0%, #560bad 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dynamood-header::after {
+            content: "MEJOR";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: var(--dynamo-accent);
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 10px;
+            border-top-left-radius: 5px;
+        }
+        
+        .bench-table tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        /* Se mantiene el hover para todas las filas */
+        .bench-table tbody tr:hover {
+            background-color: #e9ecef;
+        }
+        
+        .bench-table td {
+            padding: 18px 15px;
+            text-align: center;
+            border-bottom: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .bench-table td:first-child {
+            text-align: left;
+            padding-left: 25px;
+            font-weight: 500;
+            width: 25%;
+        }
+        
+        .feature-name {
+            font-weight: 500;
+            color: var(--dynamo-dark-gray);
+        }
+        
+        .check {
+            color: #2ecc71;
+            font-size: 1.3rem;
+        }
+        /* Estilo para los iconos de 'x' */
+        .times-icon {
+            color: var(--dynamo-error-red);
+            font-size: 1.3rem; /* Mismo tamaño que los checks */
+        }
+        
+        .dynamood-cell {
+            background-color: rgba(114, 9, 183, 0.05);
+            font-weight: 600;
+            color: var(--dynamo-purple);
+        }
+        
+        .total-row {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .score {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .score-dynamood {
+            background: linear-gradient(135deg, var(--dynamo-purple) 0%, #560bad 100%);
+            box-shadow: 0 4px 10px rgba(114, 9, 183, 0.3);
+        }
+        
+        .score-others {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+        }
+
+        /* Estilos para el acordeón de Benchmarking */
+        .accordion-header {
+            cursor: pointer;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .accordion-content.open {
+            max-height: 2000px; /* Un valor suficientemente grande para el contenido */
+        }
+        .accordion-icon {
+            transition: transform 0.4s ease;
+        }
+        .accordion-icon.open {
+            transform: rotate(180deg);
+        }
+
+        /* Nuevos Estilos para el Mapa de Públicos y Relaciones */
+        .relations-map {
+            position: relative;
+            padding: 3rem 1rem;
+            background-color: #f9fafb;
+            border-radius: 1rem;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+        }
+
+        .map-node {
+            background-color: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        .map-node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(45, 68, 108, 0.1);
+        }
+
+        .map-node h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--dynamo-blue);
+            font-size: 1.1rem;
+        }
+
+        .map-node p {
+            font-size: 0.875rem;
+            color: var(--dynamo-medium-gray);
+        }
+
+        .map-node.dynamood-core {
+            background-color: var(--dynamo-blue);
+            color: white;
+            box-shadow: 0 8px 25px rgba(45, 68, 108, 0.25);
+        }
+
+        .map-node.dynamood-core h4, .map-node.dynamood-core p {
+            color: white;
+        }
+
+        /* Conectores del mapa */
+        .map-connector {
+            position: absolute;
+            background-color: #d1d5db;
+            z-index: 1;
+        }
+        .map-connector.vertical { width: 2px; }
+        .map-connector.horizontal { height: 2px; }
+
+        @media (max-width: 767px) {
+            .relations-map { padding: 2rem 1rem; }
+        }
+
+        /* Estilos para el Manual de Identidad Visual */
+        .identity-container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+        }
+        
+        .identity-header {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eaeaea;
+            padding-bottom: 20px;
+        }
+        
+        .intro-text {
+            font-size: 16px;
+            background-color: #f0f7ff;
+            padding: 18px;
+            border-radius: 8px;
+            border-left: 4px solid #4693D0;
+            color: #444;
+            margin-bottom: 16px;
+        }
+        
+        .color-palette {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            gap: 15px;
+        }
+        
+        .color-card {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .color-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .color-swatch {
+            height: 100px;
+        }
+        
+        .color-info {
+            padding: 15px;
+            background-color: white;
+        }
+        
+        .color-hex {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        
+        .color-values {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #4693D0, transparent);
+            margin: 35px 0;
+        }
+        
+        .typography-section {
+            margin: 25px 0;
+        }
+        
+        .typography-title {
+            font-weight: 700;
+            color: #2D446C;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+        
+        .brand-section {
+            background-color: #f9f9f9;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+            border-left: 4px solid #F7A429;
+        }
+        
+        .brand-title {
+            font-weight: 700;
+            color: #2D446C;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .weight-info {
+            display: flex;
+            margin: 20px 0;
+            gap: 20px;
+        }
+        
+        .weight-item {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f5f5f5;
+        }
+        
+        .weight-name {
+            font-weight: 700;
+            color: #2D446C;
+            margin-bottom: 8px;
+        }
+
+        /* Estilos para el submenú de la página */
+        .page-nav-link {
+            transition: all 0.3s ease;
+        }
+        .page-nav-link:hover {
+            background-color: #e5e7eb;
+            color: var(--dynamo-blue);
+        }
+        .page-nav-link.active {
+            background-color: var(--dynamo-blue);
+            color: var(--dynamo-white) !important;
+        }
+        
+        .weight-desc {
+            font-size: 14px;
+            color: #666;
+        }
+        .identity-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            grid-template-columns: repeat(2, 1fr); /* Forzar 2 columnas */
+        }
+
+        /* Estilos para la nueva Ruta de Implementación */
+        .roadmap-container {
+            position: relative;
+            padding-top: 50px; /* Espacio para los iconos */
+            margin-top: 1rem;
+        }
+        .roadmap-line {
+            position: absolute;
+            top: 20px; /* Alineado con el centro de los iconos */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%; /* Ajustado para el centrado */
+            height: 4px;
+            background: var(--dynamo-blue); /* Color azul uniforme */
+            z-index: 1;
+        }
+        .roadmap-phase {
+            position: relative;
+            z-index: 10;
+        }
+        .roadmap-icon-wrapper {
+            position: absolute;
+            top: -30px; /* Posiciona el icono sobre la tarjeta */
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            box-shadow: 0 0 0 4px var(--dynamo-sky-blue);
+        }
+
+        /* Estilos para el modelo 3D del celular */
+        .phone-3d-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            padding: 0;
+            height: auto;
+            color: var(--dynamo-dark-gray);
+        }
+
+        .stage {
+            perspective: 1200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scene {
+            width: var(--phone-w, 280px); /* Ajustado para el celular */
+            height: var(--phone-h, 560px); /* Ajustado para el celular */
+            transform-style:preserve-3d;
+            will-change:transform;
+            cursor:grab;
+        }
+        .scene:active { cursor:grabbing; }
+
+        .phone {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            border-radius: 42px; /* Bordes de celular */
+            background: #0b1220;
+            transform-style: preserve-3d;
+            box-shadow: 0 12px 40px rgba(2, 6, 23, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            overflow: hidden;
+        }
+
+        .face{
+            position:absolute;inset:0;border-radius:inherit;
+            backface-visibility:hidden;transform-style:preserve-3d
+        }
+
+        .front{
+            transform: translateZ(22px);
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            overflow: hidden; /* Para contener la pantalla */
+            background-color: white; /* Fondo de la pantalla */
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .back {
+            transform: rotateY(180deg) translateZ(22px);
+            background: #0b1220;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Cursor Personalizado -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Navegación Flotante Futurista -->
+    <nav id="main-nav" class="sticky top-0 z-50 p-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <!-- Logo Capsule -->
+                <a href="index.html" class="nav-capsule shadow-md rounded-full p-2 hover:shadow-lg">
+                    <img src="img/logo-grande.png" alt="Dynamood Logo" class="h-8 nav-logo-img">
+                </a>
+                
+                <!-- Hamburger Menu (Mobile) -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="nav-capsule shadow-md rounded-full p-2 focus:outline-none">
+                        <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+                
+                <!-- Navigation Links & CTA Capsule -->
+                <div id="nav-links" class="nav-capsule hidden md:flex items-center space-x-1 shadow-md rounded-full p-1.5 hover:shadow-lg">
+                    <a href="index.html#que-es" class="nav-link text-gray-600 font-medium px-4 py-2 rounded-full text-sm">El Proyecto</a>
+                    <a href="index.html#metodologia" class="nav-link text-gray-600 font-medium px-4 py-2 rounded-full text-sm">Metodología</a>
+                    <a href="index.html#aliados" class="nav-link text-gray-600 font-medium px-4 py-2 rounded-full text-sm">Aliados</a>
+                    <a href="diseno-estrategico.html" class="nav-link text-gray-600 font-medium px-4 py-2 rounded-full text-sm active">Diseño estratégico</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <header id="hero" class="relative overflow-hidden bg-white py-20 md:py-24">
+            <div class="aurora-bg"></div>
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tighter" style="color: var(--dynamo-dark-gray);">
+                    Diseño Estratégico
+                </h1>
+                <p class="mt-6 max-w-3xl mx-auto text-lg md:text-xl" style="color: var(--dynamo-medium-gray);">
+                    Un análisis profundo de cómo Dynamood integra creatividad, negocio y tecnología para construir soluciones sostenibles y de alto impacto.
+                </p>
+            </div>
+        </header>
+
+        <!-- Submenú de Navegación de Página (Sticky) -->
+        <div id="page-nav" class="sticky top-[76px] z-40 bg-white/80 backdrop-blur-lg shadow-sm hidden md:block">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-center items-center space-x-2 py-2">
+                    <a href="#introduccion" class="page-nav-link text-gray-600 font-medium px-4 py-2 rounded-full text-sm">Introducción</a>
+                    <a href="#dofa" class="page-nav-link text-gray-600 font-medium px-4 py-2 rounded-full text-sm">Matriz DOFA</a>
+                    <a href="#identidad-visual" class="page-nav-link text-gray-600 font-medium px-4 py-2 rounded-full text-sm">Identidad Visual</a>
+                    <a href="#propuesta-diseno" class="page-nav-link text-gray-600 font-medium px-4 py-2 rounded-full text-sm">Propuesta de Diseño</a>
+                    <a href="#plan-negocio" class="page-nav-link text-gray-600 font-medium px-4 py-2 rounded-full text-sm">Plan de Negocio</a>
+                    <a href="#canvas" class="page-nav-link text-gray-600 font-medium px-4 py-2 rounded-full text-sm">Business Model</a>
+                    <a href="#benchmarking-publicos" class="page-nav-link text-gray-600 font-medium px-4 py-2 rounded-full text-sm">Análisis y Públicos</a>
+                    <a href="#implementacion" class="page-nav-link text-gray-600 font-medium px-4 py-2 rounded-full text-sm">Implementación</a>
+                    <a href="#kpis" class="page-nav-link text-gray-600 font-medium px-4 py-2 rounded-full text-sm">KPIs</a>
+                    <a href="#conclusion" class="page-nav-link text-gray-600 font-medium px-4 py-2 rounded-full text-sm">Conclusión</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Introducción -->
+        <section id="introduccion" class="py-12 md:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="phone-3d-container reveal -mt-8 md:mt-0">
+                    <div class="stage" id="stage-intro">
+                        <div class="scene" id="scene-intro" aria-label="Modelo 3D del logo de Dynamood">
+                            <div class="phone" id="phone-intro">
+                                <div class="face front">
+                                    <img src="img/logo-grande.png" alt="Logo de Dynamood en la pantalla" class="w-3/4 h-3/4 object-contain">
+                                </div>
+                                <div class="face back">
+                                    <img src="img/logo-grande.png" alt="Logo de Dynamood en la parte trasera" class="w-1/2 opacity-50">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal text-lg space-y-6" style="color: var(--dynamo-medium-gray);">
+                    <p><strong>Dynamood es una empresa dedicada al desarrollo de aplicaciones digitales para los sectores educativo y corporativo, reconocida por su enfoque en el Diseño Centrado en el Usuario (DCU).</strong> Su objetivo es ofrecer soluciones tecnológicas que mejoren la comunicación, la gestión de información y la eficiencia institucional, consolidándose con productos como Dynamood Campus y Dynamood Community.</p>
+                    <p>Sin embargo, el área de diseño enfrenta varios problemas internos:</p>
+                    <ul class="list-disc list-inside space-y-2 text-base pl-4">
+                        <li>Falta de procesos estandarizados, lo que causa inconsistencias en calidad y estilo.</li>
+                        <li>Deficiente comunicación entre los equipos de diseño, programación y marketing.</li>
+                        <li>Escasa colaboración interdisciplinaria, que genera retrabajos y demoras.</li>
+                        <li>Ausencia de herramientas y metodologías ágiles para gestionar proyectos.</li>
+                    </ul>
+                    <p>Estas dificultades ponen en riesgo la eficiencia y la competitividad de la empresa, provocando retrasos en entregas, sobrecarga laboral, pérdida de posicionamiento y una identidad visual incoherente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Matriz DOFA -->
+        <section id="dofa" class="py-12 md:py-20" style="background-color: var(--dynamo-light-gray);">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center reveal">
+                    <h2 class="section-title">Matriz DOFA</h2>
+                </div>
+                <!-- Contenedor del cuadrante DOFA -->
+                <div class="mt-12 reveal">
+                    <div class="dofa-quadrant-container">
+                        <!-- Fortalezas -->
+                        <div class="dofa-cell" id="dofa-fortalezas">
+                            <div class="dofa-toggle-header">
+                                <i data-feather="shield" class="w-8 h-8 flex-shrink-0" style="color: var(--dynamo-blue);"></i>
+                                <h3 class="subsection-title">Fortalezas</h3>
+                            </div>
+                            <div class="dofa-content">
+                                <ul class="list-disc list-inside space-y-2 text-sm" style="color: var(--dynamo-medium-gray);">
+                                    <li>Enfoque en Diseño Centrado en el Usuario (DCU).</li>
+                                    <li>Equipo multidisciplinario y versátil.</li>
+                                    <li>Identidad visual sólida y coherente.</li>
+                                    <li>Compromiso con el diseño sostenible.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Debilidades -->
+                        <div class="dofa-cell" id="dofa-debilidades">
+                            <div class="dofa-toggle-header">
+                                <i data-feather="alert-triangle" class="w-8 h-8 flex-shrink-0" style="color: var(--dynamo-orange);"></i>
+                                <h3 class="subsection-title" style="color: var(--dynamo-orange);">Debilidades</h3>
+                            </div>
+                            <div class="dofa-content">
+                                <ul class="list-disc list-inside space-y-2 text-sm" style="color: var(--dynamo-medium-gray);">
+                                    <li>Poca visibilidad de marca inicial.</li>
+                                    <li>Dependencia de contratos para flujo de caja.</li>
+                                    <li>Requiere inversión constante en marketing.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Oportunidades -->
+                        <div class="dofa-cell" id="dofa-oportunidades">
+                            <div class="dofa-toggle-header">
+                                <i data-feather="trending-up" class="w-8 h-8 flex-shrink-0" style="color: var(--dynamo-blue);"></i>
+                                <h3 class="subsection-title">Oportunidades</h3>
+                            </div>
+                            <div class="dofa-content">
+                                <ul class="list-disc list-inside space-y-2 text-sm" style="color: var(--dynamo-medium-gray);">
+                                    <li>Crecimiento acelerado del sector EdTech.</li>
+                                    <li>Alto interés en proyectos con Responsabilidad Social.</li>
+                                    <li>Acceso a alianzas público-privadas (Economía Naranja).</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Amenazas -->
+                        <div class="dofa-cell" id="dofa-amenazas">
+                            <div class="dofa-toggle-header">
+                                <i data-feather="alert-octagon" class="w-8 h-8 flex-shrink-0" style="color: var(--dynamo-orange);"></i>
+                                <h3 class="subsection-title" style="color: var(--dynamo-orange);">Amenazas</h3>
+                            </div>
+                            <div class="dofa-content">
+                                <ul class="list-disc list-inside space-y-2 text-sm" style="color: var(--dynamo-medium-gray);">
+                                    <li>Alta competencia de plataformas establecidas.</li>
+                                    <li>Rápida obsolescencia tecnológica.</li>
+                                    <li>Saturación del mercado de aplicaciones.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 4. Manual de Identidad Visual -->
+        <section id="identidad-visual" class="py-12 md:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+                <div class="text-center mb-12">
+                    <h2 class="section-title">Manual de Identidad Visual</h2>
+                    <p class="mt-4 max-w-3xl mx-auto text-lg" style="color: var(--dynamo-medium-gray);">
+                        Este manual unifica nuestro lenguaje gráfico, asegurando coherencia y reflejando los valores de
+                        innovación, adaptabilidad y colaboración de Dynamood.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-10 items-start">
+                    <!-- Columna Izquierda: Paleta y Tipografía -->
+                    <div class="space-y-8">
+                        <div class="card p-8">
+                            <h3 class="subsection-title mb-6">Paleta de colores</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div class="color-card"><div class="color-swatch" style="background-color: #2D446C;"></div><div class="color-info"><div class="color-hex">#2D446C</div><div class="color-values text-xs">R:45 G:68 B:108</div></div></div>
+                                <div class="color-card"><div class="color-swatch" style="background-color: #4693D0;"></div><div class="color-info"><div class="color-hex">#4693D0</div><div class="color-values text-xs">R:70 G:147 B:208</div></div></div>
+                                <div class="color-card"><div class="color-swatch" style="background-color: #F7A429;"></div><div class="color-info"><div class="color-hex">#F7A429</div><div class="color-values text-xs">R:247 G:164 B:41</div></div></div>
+                            </div>
+                        </div>
+                        <div class="card p-8">
+                            <h3 class="subsection-title mb-4">Tipografía</h3>
+                            <p class="mb-6"><strong>Futura</strong> se adopta como tipografía principal. Su estilo geométrico, moderno y legible refuerza la claridad y el enfoque digital de la marca.</p>
+                            <div class="weight-info">
+                                <div class="weight-item"><div class="weight-name">Bold</div><div class="weight-desc">Para titulares</div></div>
+                                <div class="weight-item"><div class="weight-name">Medium</div><div class="weight-desc">Para subtítulos</div></div>
+                                <div class="weight-item"><div class="weight-name">Book</div><div class="weight-desc">Para cuerpo de texto</div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Columna Derecha: Icono de Marca y Logo -->
+                    <div class="card p-8 text-center">
+                        <h3 class="subsection-title mb-4">Icono de Marca</h3>
+                        <p class="max-w-2xl mx-auto">El <strong>camaleón</strong> se consolida como elemento icónico. Representa adaptabilidad, transformación y versatilidad, reflejando la capacidad del equipo para reinventarse.</p>
+                        <img src="img/logo-grande.png" alt="Icono de Marca Dynamood" class="w-full max-w-xs mx-auto mt-8">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Propuesta de Diseño y Galería de Mockups -->
+        <section id="propuesta-diseno" class="py-12 md:py-20" style="background-color: var(--dynamo-light-gray);">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center reveal mb-12">
+                    <h2 class="section-title">Propuesta de Diseño</h2>
+                    <p class="mt-4 max-w-3xl mx-auto text-lg" style="color: var(--dynamo-medium-gray);">
+                        A partir de la identidad visual, se desarrollaron mockups que materializan la experiencia de usuario de Dynamood, mostrando una interfaz limpia y funcional.
+                    </p>
+                </div>
+                
+                <!-- Galería de Mockups -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+                    <div class="card overflow-hidden flex flex-col">
+                        <div class="aspect-square overflow-hidden">
+                            <img src="img/foto7.jpg" alt="Mockup de la pantalla de inicio de Dynamood" class="w-full h-full object-cover campaign-image">
+                        </div>
+                        <p class="p-4 text-sm text-center" style="color: var(--dynamo-medium-gray);">Mockup de la pantalla de inicio de Dynamood ADS</p>
+                    </div>
+                    <div class="card overflow-hidden flex flex-col">
+                        <div class="aspect-square overflow-hidden">
+                            <img src="img/foto8.jpg" alt="Mockup del perfil de usuario en Dynamood" class="w-full h-full object-cover campaign-image">
+                        </div>
+                        <p class="p-4 text-sm text-center" style="color: var(--dynamo-medium-gray);">Mockup del chat entre la comonidad</p>
+                    </div>
+                    <div class="card overflow-hidden flex flex-col">
+                        <div class="aspect-square overflow-hidden">
+                            <img src="img/foto9.jpg" alt="Mockup del calendario académico en Dynamood" class="w-full h-full object-cover campaign-image">
+                        </div>
+                        <p class="p-4 text-sm text-center" style="color: var(--dynamo-medium-gray);">Mockup del calendario académico en Dynamood</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Plan de Negocio (Nuevo diseño de línea de tiempo) -->
+        <section id="plan-negocio" class="py-12 md:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center reveal mb-12">
+                    <h2 class="section-title">Plan de Negocio – Dynamood</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+                    <!-- 1. Resumen Ejecutivo -->
+                    <div class="card p-8 reveal flex flex-col">
+                        <div class="flex-shrink-0 flex items-center gap-4 mb-4">
+                            <i data-feather="file-text" class="w-8 h-8" style="color: var(--dynamo-blue);"></i>
+                            <h3 class="subsection-title text-2xl">Resumen Ejecutivo</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 flex-grow">Plataforma digital (DCU) para mejorar la comunicación en instituciones educativas, con un modelo de negocio sostenible (suscripción, licenciamiento, freemium).</p>
+                        <div class="mt-auto bg-gray-50 p-4 rounded-lg border space-y-2">
+                            <div><h4 class="font-bold text-gray-800 text-sm">Visión:</h4><p class="text-gray-600 text-sm">Ser la principal plataforma de comunicación académica en Latinoamérica.</p></div>
+                            <div><h4 class="font-bold text-gray-800 text-sm">Misión:</h4><p class="text-gray-600 text-sm">Diseñar soluciones digitales que fortalezcan la comunidad educativa.</p></div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Análisis del Mercado -->
+                    <div class="card p-8 reveal flex flex-col">
+                        <div class="flex-shrink-0 flex items-center gap-4 mb-4">
+                            <i data-feather="bar-chart-2" class="w-8 h-8" style="color: var(--dynamo-blue);"></i>
+                            <h3 class="subsection-title text-2xl">Análisis del Mercado</h3>
+                        </div>
+                        <div class="flex-grow space-y-4">
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">Contexto:</h4>
+                                <ul class="list-disc list-inside text-sm space-y-1 text-gray-600">
+                                    <li>Digitalización académica en auge.</li>
+                                    <li>Alta demanda de herramientas centralizadas.</li>
+                                    <li>Necesidad validada en la CUN.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">Segmento Objetivo:</h4>
+                                <ul class="list-disc list-inside text-sm space-y-1 text-gray-600">
+                                    <li><strong>Primario:</strong> Estudiantes universitarios.</li>
+                                    <li><strong>Secundario:</strong> Docentes y administrativos.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Propuesta de Valor -->
+                    <div class="card p-8 reveal flex flex-col">
+                        <div class="flex-shrink-0 flex items-center gap-4 mb-4">
+                            <i data-feather="gift" class="w-8 h-8" style="color: var(--dynamo-blue);"></i>
+                            <h3 class="subsection-title text-2xl">Propuesta de Valor</h3>
+                        </div>
+                        <div class="flex-grow">
+                            <p class="italic text-gray-600 mb-4">“Dynamood mejora la comunicación y experiencia académica al ofrecer una plataforma única, intuitiva y adaptable.”</p>
+                            <ul class="list-disc list-inside text-sm space-y-1 text-gray-600">
+                                <li>Comunicación fluida y en tiempo real.</li>
+                                <li>Acceso centralizado a información.</li>
+                                <li>Diseño UX/UI accesible e intuitivo.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 4. Modelo de Negocio -->
+                    <div class="card p-8 reveal flex flex-col md:col-span-2 lg:col-span-1">
+                        <div class="flex-shrink-0 flex items-center gap-4 mb-4">
+                            <i data-feather="briefcase" class="w-8 h-8" style="color: var(--dynamo-blue);"></i>
+                            <h3 class="subsection-title text-2xl">Modelo de Negocio</h3>
+                        </div>
+                        <div class="flex-grow grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">Fuentes de Ingreso:</h4>
+                                <ul class="list-disc list-inside text-sm space-y-1 text-gray-600">
+                                    <li>Suscripción Freemium.</li>
+                                    <li>Licenciamiento B2B.</li>
+                                    <li>Publicidad Ética.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">Estructura de Costos:</h4>
+                                <ul class="list-disc list-inside text-sm space-y-1 text-gray-600">
+                                    <li>Desarrollo y Mantenimiento.</li>
+                                    <li>Marketing y Posicionamiento.</li>
+                                    <li>Soporte y UX Research.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Estrategia Comercial -->
+                    <div class="card p-8 reveal flex flex-col md:col-span-2">
+                        <div class="flex-shrink-0 flex items-center gap-4 mb-4">
+                            <i data-feather="trending-up" class="w-8 h-8" style="color: var(--dynamo-blue);"></i>
+                            <h3 class="subsection-title text-2xl">Estrategia Comercial</h3>
+                        </div>
+                        <p class="text-gray-600 flex-grow">Lanzamiento con un programa piloto en la CUN, campañas en redes sociales, alianzas con instituciones y embajadores estudiantiles. La comunicación se basará en un storytelling de marca que refleje dinamismo, adaptabilidad y empatía.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Business Model Canvas Section -->
+        <section id="canvas" class="py-12 md:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center reveal mb-6">
+                    <h2 class="section-title">Business Model Canvas</h2>
+                    <p class="mt-4 max-w-3xl mx-auto text-base md:text-lg" style="color: var(--dynamo-medium-gray);">
+                        Dynamood es una aplicación académica que mejora la comunicación entre estudiantes, docentes e institución, integrando funciones que van más allá de lo académico.
+                    </p>
+                </div>
+                <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Socios clave -->
+                    <div class="card p-6 reveal">
+                        <div class="flex items-center gap-3 mb-3"><i data-feather="users" class="w-6 h-6" style="color: var(--dynamo-blue);"></i><h3 class="subsection-title text-xl">Socios clave</h3></div>
+                        <ul class="list-disc list-inside space-y-2 text-sm" style="color: var(--dynamo-medium-gray);"><li class="pl-1">CUN y demás instituciones educativas.</li><li class="pl-1">APPS.CO</li><li class="pl-1">Google for Startups</li><li class="pl-1">AWS Activate</li><li class="pl-1">EdTech Hub</li><li class="pl-1">Empresas tecnológicas (hosting, ciberseguridad, soporte).</li><li class="pl-1">Marcas estudiantiles (tecnología, librerías, transporte, alimentación).</li></ul>
+                    </div>
+                    <!-- Actividades clave -->
+                    <div class="card p-6 reveal">
+                        <div class="flex items-center gap-3 mb-3"><i data-feather="settings" class="w-6 h-6" style="color: var(--dynamo-blue);"></i><h3 class="subsection-title text-xl">Actividades clave</h3></div>
+                        <ul class="list-disc list-inside space-y-2 text-sm" style="color: var(--dynamo-medium-gray);"><li class="pl-1">Desarrollo y mejora continua de la app.</li><li class="pl-1">Integración académica (notas, horarios, trabajos, carné digital).</li><li class="pl-1">Marketing digital y participación en ferias tecnológicas y educativas.</li><li class="pl-1">Gestión de alianzas estratégicas y convenios institucionales.</li></ul>
+                    </div>
+                    <!-- Propuesta de valor -->
+                    <div class="card p-6 reveal md:col-span-2 lg:col-span-1">
+                        <div class="flex items-center gap-3 mb-3"><i data-feather="gift" class="w-6 h-6" style="color: var(--dynamo-blue);"></i><h3 class="subsection-title text-xl">Propuesta de valor</h3></div>
+                        <p class="text-sm" style="color: var(--dynamo-medium-gray);">Dynamood se diferencia por ser la única aplicación académica que integra la comunicación entre estudiantes, docentes e institución. A diferencia de otras plataformas, combina la interacción en tiempo real con funciones de gestión como consulta de notas, entrega de trabajos y carné digital, ofreciendo un ecosistema único que reduce la desinformación, aumenta la eficiencia y fortalece la experiencia universitaria.</p>
+                    </div>
+                    <!-- Recursos clave -->
+                    <div class="card p-6 reveal">
+                        <div class="flex items-center gap-3 mb-3"><i data-feather="tool" class="w-6 h-6" style="color: var(--dynamo-blue);"></i><h3 class="subsection-title text-xl">Recursos clave</h3></div>
+                        <ul class="list-disc list-inside space-y-2 text-sm" style="color: var(--dynamo-medium-gray);"><li class="pl-1">Equipo de desarrollo de software y UX/UI.</li><li class="pl-1">Servidores y almacenamiento en la nube.</li><li class="pl-1">Red de aliados estratégicos que aportan visibilidad y soporte.</li><li class="pl-1">Equipo de marketing.</li></ul>
+                    </div>
+                    <!-- Relaciones con clientes -->
+                    <div class="card p-6 reveal">
+                        <div class="flex items-center gap-3 mb-3"><i data-feather="heart" class="w-6 h-6" style="color: var(--dynamo-blue);"></i><h3 class="subsection-title text-xl">Relaciones con clientes</h3></div>
+                        <ul class="list-disc list-inside space-y-2 text-sm" style="color: var(--dynamo-medium-gray);"><li class="pl-1"><strong>Adquisición:</strong> campañas digitales, ferias universitarias y convenios con instituciones.</li><li class="pl-1"><strong>Retención:</strong> soporte vía tickets, notificaciones push, tutoriales y encuestas de satisfacción.</li><li class="pl-1"><strong>Crecimiento:</strong> recomendaciones entre estudiantes, funciones premium y comunidad activa dentro de la app.</li></ul>
+                    </div>
+                    <!-- Segmentos de clientes -->
+                    <div class="card p-6 reveal md:col-span-2 lg:col-span-1">
+                        <div class="flex items-center gap-3 mb-3"><i data-feather="target" class="w-6 h-6" style="color: var(--dynamo-blue);"></i><h3 class="subsection-title text-xl">Segmentos de clientes</h3></div>
+                        <ul class="list-disc list-inside space-y-2 text-sm" style="color: var(--dynamo-medium-gray);"><li class="pl-1"><strong>Estudiantes universitarios:</strong> necesitan organización, comunicación y soporte digital.</li><li class="pl-1"><strong>Docentes:</strong> requieren centralizar calificaciones, trabajos y comunicación.</li><li class="pl-1"><strong>Instituciones educativas:</strong> buscan optimizar procesos, reducir quejas y fortalecer su imagen innovadora.</li></ul>
+                    </div>
+                    <!-- Estructura de costos -->
+                    <div class="card p-6 lg:col-span-2 md:col-span-2 reveal">
+                        <div class="flex items-center gap-3 mb-3"><i data-feather="file-text" class="w-6 h-6" style="color: var(--dynamo-blue);"></i><h3 class="subsection-title text-xl">Estructura de costos</h3></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 text-sm" style="color: var(--dynamo-medium-gray);">
+                            <ul class="list-disc list-inside space-y-2">
+                                <li class="pl-1"><strong>Costos fijos:</strong> desarrollo de software, servidores, ciberseguridad, soporte técnico.</li>
+                                <li class="pl-1"><strong>Costos variables:</strong> campañas de marketing digital, ferias y eventos.</li>
+                            </ul>
+                            <ul class="list-disc list-inside space-y-2">
+                                <li class="pl-1"><strong>Inversión inicial:</strong> infraestructura tecnológica y posicionamiento de marca.</li>
+                                <li class="pl-1"><strong>Crecimiento/innovación:</strong> nuevas funcionalidades y alianzas estratégicas.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Fuentes de ingresos -->
+                    <div class="card p-6 reveal">
+                        <div class="flex items-center gap-3 mb-3"><i data-feather="dollar-sign" class="w-6 h-6" style="color: var(--dynamo-blue);"></i><h3 class="subsection-title text-xl">Fuentes de ingresos</h3></div>
+                        <ul class="list-disc list-inside space-y-2 text-sm" style="color: var(--dynamo-medium-gray);"><li class="pl-1">Licencias institucionales (anuales o semestrales).</li><li class="pl-1">Modelo freemium con funciones premium de pago.</li><li class="pl-1">Publicidad segmentada (Dynamood Ads) enfocada en jóvenes universitarios.</li><li class="pl-1">Alianzas estratégicas con marcas tecnológicas y de consumo estudiantil.</li></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Sección Combinada: Benchmarking y Mapa de Públicos -->
+        <section id="benchmarking-publicos" class="py-12 md-py-20" style="background-color: var(--dynamo-light-gray);">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
+                
+                <!-- Columna 1: Benchmarking -->
+                <div id="benchmarking" class="reveal">
+                    <div id="benchmarking-toggle" class="accordion-header text-center">
+                        <h3 class="inline-block font-bold text-2xl" style="color: var(--dynamo-dark-gray);">Benchmarking</h3>
+                        <i data-feather="chevron-down" class="inline-block w-8 h-8 ml-2 text-gray-400 accordion-icon"></i>
+                        <p class="mt-2 max-w-md mx-auto text-base" style="color: var(--dynamo-medium-gray);">
+                            Análisis comparativo de Dynamood frente a otras plataformas. Haz clic para expandir.
+                        </p>
+                    </div>
+                    <div id="benchmarking-content" class="accordion-content mt-8">
+                        <div class="comparison-container">
+                            <table class="bench-table">
+                                <thead>
+                                    <tr>
+                                        <th>Característica</th>
+                                        <th>Moodle</th>
+                                        <th>Teams</th>
+                                        <th>Canvas LMS</th>
+                                        <th class="dynamood-header">Dynamood</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="feature-name">Comunicación en tiempo real</td><td><i class="fas fa-times times-icon"></i></td><td><i class="fas fa-check check"></i></td><td><i class="fas fa-check check"></i></td><td class="dynamood-cell"><i class="fas fa-check check"></i></td></tr>
+                                    <tr><td class="feature-name">Gestión de notas</td><td><i class="fas fa-check check"></i></td><td><i class="fas fa-check check"></i></td><td><i class="fas fa-check check"></i></td><td class="dynamood-cell"><i class="fas fa-check check"></i></td></tr>
+                                    <tr><td class="feature-name">Entrega de trabajos</td><td><i class="fas fa-check check"></i></td><td><i class="fas fa-check check"></i></td><td><i class="fas fa-check check"></i></td><td class="dynamood-cell"><i class="fas fa-check check"></i></td></tr>
+                                    <tr><td class="feature-name">Carné digital</td><td><i class="fas fa-times times-icon"></i></td><td><i class="fas fa-times times-icon"></i></td><td><i class="fas fa-times times-icon"></i></td><td class="dynamood-cell"><i class="fas fa-check check"></i></td></tr>
+                                    <tr><td class="feature-name">Integración de calendario</td><td><i class="fas fa-check check"></i></td><td><i class="fas fa-check check"></i></td><td><i class="fas fa-check check"></i></td><td class="dynamood-cell"><i class="fas fa-check check"></i></td></tr>
+                                    <tr><td class="feature-name">Notificaciones push</td><td><i class="fas fa-check check"></i></td><td><i class="fas fa fa-check check"></i></td><td><i class="fas fa-check check"></i></td><td class="dynamood-cell"><i class="fas fa-check check"></i></td></tr>
+                                    <tr><td class="feature-name">Enfoque en comunidad</td><td><i class="fas fa-times times-icon"></i></td><td><i class="fas fa-check check"></i></td><td><i class="fas fa-times times-icon"></i></td><td class="dynamood-cell"><i class="fas fa-check check"></i></td></tr>
+                                    <tr><td class="feature-name">Diseño UX/UI intuitivo</td><td><i class="fas fa-times times-icon"></i></td><td><i class="fas fa-check check"></i></td><td><i class="fas fa-check check"></i></td><td class="dynamood-cell"><i class="fas fa-check check"></i></td></tr>
+                                    <tr class="total-row">
+                                        <td>Puntuación Total</td>
+                                        <td><span class="score score-others">4/8</span></td><td><span class="score score-others">7/8</span></td><td><span class="score score-others">6/8</span></td>
+                                        <td><span class="score score-dynamood">8/8</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Mapa de Públicos y Relaciones -->
+                <div id="publicos" class="reveal">
+                    <div id="publicos-toggle" class="accordion-header text-center">
+                        <h3 class="inline-block font-bold text-2xl" style="color: var(--dynamo-dark-gray);">Mapa de Públicos</h3>
+                        <i data-feather="chevron-down" class="inline-block w-8 h-8 ml-2 text-gray-400 accordion-icon"></i>
+                        <p class="mt-2 max-w-md mx-auto text-base" style="color: var(--dynamo-medium-gray);">
+                            Identificación de los actores clave y su interconexión con el propósito de Dynamood.
+                        </p>
+                    </div>
+                    <div id="publicos-content" class="accordion-content mt-8">
+                        <div class="space-y-4">
+                            <div class="card p-4"><h4 class="font-bold text-lg text-gray-800">1. Usuarios Principales</h4><p class="text-sm text-gray-600">Instituciones, docentes, estudiantes y empresas.</p></div>
+                            <div class="card p-4"><h4 class="font-bold text-lg text-gray-800">2. Aliados Estratégicos</h4><p class="text-sm text-gray-600">Entidades gubernamentales, ONG y centros de investigación.</p></div>
+                            <div class="card p-4"><h4 class="font-bold text-lg text-gray-800">3. Comunidad y Entorno</h4><p class="text-sm text-gray-600">Familias, proveedores sostenibles y sociedad.</p></div>
+                        </div>
+                        <!-- Centro del Ecosistema -->
+                        <div class="mt-6 text-center">
+                            <div class="inline-block relative">
+                                <div class="map-node dynamood-core w-full max-w-xs mx-auto !p-4"><h4 class="!text-base">DYNAMOOD</h4><p class="!text-sm">Diseño, tecnología y sostenibilidad</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Ruta de Implementación -->
+        <section id="implementacion" class="py-12 md:py-20" style="background-color: var(--dynamo-light-gray);">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center reveal mb-12">
+                    <h2 class="section-title">Ruta de Implementación</h2>
+                    <p class="mt-4 max-w-3xl mx-auto text-lg" style="color: var(--dynamo-medium-gray);">
+                        Un plan estratégico en tres fases para consolidar la nueva identidad y el impacto de Dynamood.
+                    </p>
+                </div>
+
+                <div class="relative roadmap-container">
+                    <div class="roadmap-line hidden md:block"></div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                        <!-- Fase 1: Corto Plazo -->
+                        <div class="roadmap-phase reveal">
+                            <div class="roadmap-icon-wrapper hidden md:flex" style="box-shadow: 0 0 0 4px var(--dynamo-blue);">
+                                <i data-feather="play-circle" class="w-6 h-6" style="color: var(--dynamo-blue);"></i>
+                            </div>
+                            <div class="card p-8 h-full">
+                                <h3 class="subsection-title text-2xl mb-3">Fase 1: Corto Plazo</h3>
+                                <p class="font-semibold text-gray-700 mb-4">Primeros Pasos y Prototipos</p>
+                                <ul class="list-disc list-inside space-y-2 text-sm" style="color: var(--dynamo-medium-gray);">
+                                    <li>Rediseño del logo y sistema visual.</li>
+                                    <li>Desarrollo del moodboard y guía de estilo.</li>
+                                    <li>Creación de un prototipo web renovado.</li>
+                                    <li>Validación de la identidad visual.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Fase 2: Mediano Plazo -->
+                        <div class="roadmap-phase reveal" style="transition-delay: 0.2s;">
+                            <div class="roadmap-icon-wrapper hidden md:flex" style="box-shadow: 0 0 0 4px var(--dynamo-blue);">
+                                <i data-feather="fast-forward" class="w-6 h-6" style="color: var(--dynamo-blue);"></i>
+                            </div>
+                            <div class="card p-8 h-full">
+                                <h3 class="subsection-title text-2xl mb-3">Fase 2: Mediano Plazo</h3>
+                                <p class="font-semibold text-gray-700 mb-4">Desarrollo y Expansión</p>
+                                <ul class="list-disc list-inside space-y-2 text-sm" style="color: var(--dynamo-medium-gray);">
+                                    <li>Implementación de la nueva identidad visual.</li>
+                                    <li>Optimización web con eco-diseño.</li>
+                                    <li>Lanzamiento de campañas de comunicación.</li>
+                                    <li>Establecimiento de alianzas clave.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Fase 3: Largo Plazo -->
+                        <div class="roadmap-phase reveal" style="transition-delay: 0.4s;">
+                            <div class="roadmap-icon-wrapper hidden md:flex" style="box-shadow: 0 0 0 4px var(--dynamo-blue);">
+                                <i data-feather="award" class="w-6 h-6" style="color: var(--dynamo-blue);"></i>
+                            </div>
+                            <div class="card p-8 h-full">
+                                <h3 class="subsection-title text-2xl mb-3">Fase 3: Largo Plazo</h3>
+                                <p class="font-semibold text-gray-700 mb-4">Consolidación y Evaluación</p>
+                                <ul class="list-disc list-inside space-y-2 text-sm" style="color: var(--dynamo-medium-gray);">
+                                    <li>Medición de impacto con KPIs.</li>
+                                    <li>Evaluación de la percepción de marca.</li>
+                                    <li>Expansión a nuevos mercados.</li>
+                                    <li>Publicación de informe anual de impacto.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 10. Tablero de KPIs -->
+        <section id="kpis" class="py-12 md:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center reveal mb-12">
+                    <h2 class="section-title">Tablero de KPIs</h2>
+                    <p class="mt-4 max-w-3xl mx-auto text-lg" style="color: var(--dynamo-medium-gray);">
+                        Indicadores clave para medir el éxito de la implementación y la mejora continua del área de diseño.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- KPI 1: Gestión de Proyectos -->
+                    <div class="card p-6 reveal flex flex-col">
+                        <div class="flex items-start justify-between mb-4">
+                            <i data-feather="clipboard" class="w-8 h-8" style="color: var(--dynamo-blue);"></i>
+                            <span class="text-xs font-bold uppercase tracking-wider text-white px-3 py-1 rounded-full" style="background-color: var(--dynamo-blue);">Mensual</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 flex-grow">Proyectos en Plataforma Digital</h3>
+                        <div class="my-6 text-center">
+                            <p class="text-5xl font-extrabold" style="color: var(--dynamo-blue);">100<span class="text-3xl">%</span></p>
+                            <p class="text-sm text-gray-500 mt-1">Valor Esperado</p>
+                        </div>
+                        <div class="mt-auto text-xs text-gray-500 space-y-1">
+                            <p><span class="font-semibold text-gray-600">Proyecto:</span> Implementación de sistema de gestión.</p>
+                            <p><span class="font-semibold text-gray-600">Responsable:</span> Líder de Diseño</p>
+                        </div>
+                    </div>
+
+                    <!-- KPI 2: Tiempos de Entrega -->
+                    <div class="card p-6 reveal flex flex-col" style="transition-delay: 0.1s;">
+                        <div class="flex items-start justify-between mb-4">
+                            <i data-feather="clock" class="w-8 h-8" style="color: var(--dynamo-blue);"></i>
+                            <span class="text-xs font-bold uppercase tracking-wider text-white px-3 py-1 rounded-full" style="background-color: var(--dynamo-blue);">Mensual</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 flex-grow">Cumplimiento de Tiempos de Entrega</h3>
+                        <div class="my-6 text-center">
+                            <p class="text-5xl font-extrabold" style="color: var(--dynamo-blue);">&gt;90<span class="text-3xl">%</span></p>
+                            <p class="text-sm text-gray-500 mt-1">Valor Esperado</p>
+                        </div>
+                        <div class="mt-auto text-xs text-gray-500 space-y-1">
+                            <p><span class="font-semibold text-gray-600">Proyecto:</span> Implementación de sistema de gestión.</p>
+                            <p><span class="font-semibold text-gray-600">Responsable:</span> Dirección de Proyectos</p>
+                        </div>
+                    </div>
+
+                    <!-- KPI 3: Adopción de Formatos -->
+                    <div class="card p-6 reveal flex flex-col" style="transition-delay: 0.2s;">
+                        <div class="flex items-start justify-between mb-4">
+                            <i data-feather="layers" class="w-8 h-8" style="color: var(--dynamo-blue);"></i>
+                            <span class="text-xs font-bold uppercase tracking-wider text-white px-3 py-1 rounded-full" style="background-color: var(--dynamo-blue);">Trimestral</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 flex-grow">Adopción de Formatos Unificados</h3>
+                        <div class="my-6 text-center">
+                            <p class="text-5xl font-extrabold" style="color: var(--dynamo-blue);">95<span class="text-3xl">%</span></p>
+                            <p class="text-sm text-gray-500 mt-1">Valor Esperado</p>
+                        </div>
+                        <div class="mt-auto text-xs text-gray-500 space-y-1">
+                            <p><span class="font-semibold text-gray-600">Proyecto:</span> Estandarización de procesos.</p>
+                            <p><span class="font-semibold text-gray-600">Responsable:</span> Diseñador Senior</p>
+                        </div>
+                    </div>
+
+                    <!-- KPI 4: Participación en Capacitaciones -->
+                    <div class="card p-6 reveal flex flex-col" style="transition-delay: 0.3s;">
+                        <div class="flex items-start justify-between mb-4">
+                            <i data-feather="users" class="w-8 h-8" style="color: var(--dynamo-blue);"></i>
+                            <span class="text-xs font-bold uppercase tracking-wider text-white px-3 py-1 rounded-full" style="background-color: var(--dynamo-blue);">Trimestral</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 flex-grow">Participación en Capacitaciones</h3>
+                        <div class="my-6 text-center">
+                            <p class="text-5xl font-extrabold" style="color: var(--dynamo-blue);">90<span class="text-3xl">%</span></p>
+                            <p class="text-sm text-gray-500 mt-1">Valor Esperado</p>
+                        </div>
+                        <div class="mt-auto text-xs text-gray-500 space-y-1">
+                            <p><span class="font-semibold text-gray-600">Proyecto:</span> Programa de retroalimentación.</p>
+                            <p><span class="font-semibold text-gray-600">Responsable:</span> RRHH / Líder Creativo</p>
+                        </div>
+                    </div>
+
+                    <!-- KPI 5: Cumplimiento de Metas -->
+                    <div class="card p-6 reveal flex flex-col md:col-span-2 lg:col-span-1" style="transition-delay: 0.4s;">
+                        <div class="flex items-start justify-between mb-4">
+                            <i data-feather="target" class="w-8 h-8" style="color: var(--dynamo-blue);"></i>
+                            <span class="text-xs font-bold uppercase tracking-wider text-white px-3 py-1 rounded-full" style="background-color: var(--dynamo-blue);">Semestral</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 flex-grow">Nivel General de Cumplimiento de Metas</h3>
+                        <div class="my-6 text-center">
+                            <p class="text-5xl font-extrabold" style="color: var(--dynamo-blue);">&gt;85<span class="text-3xl">%</span></p>
+                            <p class="text-sm text-gray-500 mt-1">Valor Esperado</p>
+                        </div>
+                        <div class="mt-auto text-xs text-gray-500 space-y-1">
+                            <p><span class="font-semibold text-gray-600">Proyecto:</span> Evaluación del desempeño del área.</p>
+                            <p><span class="font-semibold text-gray-600">Responsable:</span> Dirección de Diseño</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10.5. Informe de Evaluación y KPIs (Nuevo) -->
+        <section id="informe-kpis" class="py-12 md:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center reveal mb-12">
+                    <h2 class="section-title">Informe de Evaluación y KPIs</h2>
+                    <p class="mt-4 max-w-3xl mx-auto text-lg" style="color: var(--dynamo-medium-gray);">
+                        Resumen de evaluación: resultados vs KPIs, análisis y conclusiones.
+                    </p>
+                    <!-- Botón para mostrar el informe -->
+                    <div class="mt-8">
+                        <button id="toggle-kpi-report-btn" class="inline-block px-8 py-3 rounded-lg font-semibold text-white transition-all duration-300 ease-in-out shadow-md hover:shadow-lg hover:-translate-y-1" style="background-color: var(--dynamo-blue);">
+                            Ver Informe de Evaluación
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex justify-center">
+                    <!-- Columna principal -->
+                    <div class="w-full lg:w-5/6 space-y-8">
+                <!-- Contenido del informe (inicialmente oculto) -->
+                <div id="kpi-report-content" class="hidden flex justify-center">
+                    <div class="w-full lg:w-5/6 space-y-8 reveal">
+                        <div class="card p-6 reveal">
+                            <h3 class="subsection-title text-2xl mb-4">Análisis de Resultados vs KPIs</h3>
+                            <p class="mb-6" style="color: var(--dynamo-medium-gray);">
+                                A continuación se muestran los indicadores clave (KPIs) seleccionados para medir el éxito de la implementación, su estado actual y los objetivos planteados.
+                            </p>
+                            <div class="overflow-x-auto">
+                                <table class="custom-table">
+                                    <thead>
+                                        <tr><th>KPI</th><th>Actual</th><th>Objetivo</th><th class="w-1/3">Progreso</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <div class="font-bold">Proyectos en la plataforma</div>
+                                                <div class="text-sm text-gray-500">% de proyectos gestionados en la nueva plataforma</div>
+                                            </td>
+                                            <td>62%</td><td>100%</td>
+                                            <td><div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-blue-600 h-2.5 rounded-full" style="width: 62%"></div></div></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="font-bold">Cumplimiento de tiempos</div>
+                                                <div class="text-sm text-gray-500">Proyectos entregados a tiempo</div>
+                                            </td>
+                                            <td>78%</td><td>90%</td>
+                                            <td><div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-blue-600 h-2.5 rounded-full" style="width: 86.6%"></div></div></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="font-bold">Adopción de formatos</div>
+                                                <div class="text-sm text-gray-500">% del equipo que usa las plantillas</div>
+                                            </td>
+                                            <td>54%</td><td>95%</td>
+                                            <td><div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-blue-600 h-2.5 rounded-full" style="width: 56.8%"></div></div></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="font-bold">Reducción tiempo revisión</div>
+                                                <div class="text-sm text-gray-500">Reducción promedio vs línea base</div>
+                                            </td>
+                                            <td>18%</td><td>30%</td>
+                                            <td><div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-blue-600 h-2.5 rounded-full" style="width: 60%"></div></div></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="font-bold">Reuniones efectivas</div>
+                                                <div class="text-sm text-gray-500">Reuniones efectivas por mes</div>
+                                            </td>
+                                            <td>3</td><td>4</td>
+                                            <td><div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-blue-600 h-2.5 rounded-full" style="width: 75%"></div></div></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="conclusion" class="py-12 md:py-20" style="background-color: var(--dynamo-light-gray);">
+        <!-- 11. Conclusión: Valor Económico, Ambiental y Social -->
+        <section id="conclusion" class="py-12 md:py-20" style="background-color: var(--dynamo-light-gray);">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center reveal mb-12">
+                    <h2 class="section-title">Conclusión</h2>
+                    <p class="mt-4 max-w-3xl mx-auto text-lg" style="color: var(--dynamo-medium-gray);">
+                        El diseño estratégico de Dynamood genera un impacto positivo multidimensional, abarcando aspectos económicos, ambientales y sociales.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Valor Económico -->
+                    <div class="card p-8 reveal">
+                        <div class="flex items-center justify-center mb-4">
+                            <i data-feather="dollar-sign" class="w-12 h-12" style="color: var(--dynamo-blue);"></i>
+                        </div>
+                        <h3 class="subsection-title text-2xl text-center mb-4">Valor Económico</h3>
+                        <p class="text-base mb-4" style="color: var(--dynamo-medium-gray);">
+                            El diseño, al centrarse en el usuario (DCU), mejora la eficiencia operativa y la experiencia del cliente, lo cual:
+                        </p>
+                        <ul class="list-disc list-inside space-y-2 text-sm" style="color: var(--dynamo-medium-gray);">
+                            <li>Incrementa la productividad mediante procesos estandarizados y herramientas colaborativas.</li>
+                            <li>Genera diferenciación competitiva: una interfaz intuitiva y coherente fortalece la identidad visual y el posicionamiento de marca.</li>
+                            <li>Permite modelos de negocio sostenibles, como las estrategias de suscripción o licenciamiento institucional.</li>
+                            <li>Reduce reprocesos y tiempos de entrega, lo que se traduce en mayores márgenes de rentabilidad.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Valor Ambiental -->
+                    <div class="card p-8 reveal" style="transition-delay: 0.1s;">
+                        <div class="flex items-center justify-center mb-4">
+                            <i data-feather="leaf" class="w-12 h-12" style="color: var(--dynamo-blue);"></i>
+                        </div>
+                        <h3 class="subsection-title text-2xl text-center mb-4">Valor Ambiental</h3>
+                        <p class="text-base mb-4" style="color: var(--dynamo-medium-gray);">
+                            El diseño responsable promueve la eficiencia en recursos digitales y físicos, contribuyendo a la sostenibilidad:
+                        </p>
+                        <ul class="list-disc list-inside space-y-2 text-sm" style="color: var(--dynamo-medium-gray);">
+                            <li>Minimiza el uso de materiales físicos al digitalizar procesos educativos y administrativos.</li>
+                            <li>Optimiza el consumo energético al desarrollar productos ligeros y accesibles desde dispositivos móviles.</li>
+                            <li>Favorece prácticas sostenibles dentro de las organizaciones, impulsando la transformación digital ecológica.</li>
+                            <li>La filosofía Diseño Centrado en el Usuario evita la obsolescencia de productos al crear soluciones realmente útiles y duraderas.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Valor Social -->
+                    <div class="card p-8 reveal" style="transition-delay: 0.2s;">
+                        <div class="flex items-center justify-center mb-4">
+                            <i data-feather="users" class="w-12 h-12" style="color: var(--dynamo-blue);"></i>
+                        </div>
+                        <h3 class="subsection-title text-2xl text-center mb-4">Valor Social</h3>
+                        <p class="text-base mb-4" style="color: var(--dynamo-medium-gray);">
+                            El diseño también tiene un impacto directo en la comunidad:
+                        </p>
+                        <ul class="list-disc list-inside space-y-2 text-sm" style="color: var(--dynamo-medium-gray);">
+                            <li>Mejora la comunicación y colaboración entre estudiantes, docentes e instituciones.</li>
+                            <li>Promueve la inclusión y accesibilidad digital, al crear interfaces adaptadas a diversas capacidades y contextos.</li>
+                            <li>Fortalece la cultura organizacional y el bienestar laboral al fomentar el trabajo en equipo interdisciplinario.</li>
+                            <li>Contribuye a la formación de comunidades educativas más cohesionadas, donde el diseño actúa como puente entre la tecnología y la empatía.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="footer" style="background-color: var(--dynamo-blue);">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="#" class="text-white hover:text-gray-300 transition-colors duration-300" aria-label="LinkedIn"><i data-feather="linkedin" class="w-6 h-6"></i></a>
+                <a href="#" class="text-white hover:text-gray-300 transition-colors duration-300" aria-label="Instagram"><i data-feather="instagram" class="w-6 h-6"></i></a>
+                <a href="#" class="text-white hover:text-gray-300 transition-colors duration-300" aria-label="Twitter"><i data-feather="twitter" class="w-6 h-6"></i></a>
+            </div>
+            <p class="text-lg text-white">&copy; <span id="year"></span> Dynamood. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Chart.js CDN
+            const chartJsScript = document.createElement('script');
+            feather.replace();
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // --- Acordeones ---
+            function setupAccordionGroup(accordions) {
+                accordions.forEach(accordion => {
+                    const toggleButton = document.getElementById(accordion.toggleId);
+                    const content = document.getElementById(accordion.contentId);
+                    const icon = toggleButton.querySelector('.accordion-icon');
+
+                    if (!toggleButton || !content || !icon) return;
+
+                    toggleButton.addEventListener('click', () => {
+                        const isCurrentlyOpen = content.classList.contains('open');
+
+                        // Primero, cerrar todos los acordeones del grupo
+                        accordions.forEach(acc => {
+                            const otherContent = document.getElementById(acc.contentId);
+                            const otherIcon = document.getElementById(acc.toggleId).querySelector('.accordion-icon');
+                            if (otherContent && otherIcon) {
+                                otherContent.classList.remove('open');
+                                otherIcon.classList.remove('open');
+                            }
+                        });
+
+                        // Si el que se clickeó no estaba abierto, se abre
+                        if (!isCurrentlyOpen) {
+                            content.classList.add('open');
+                            icon.classList.add('open');
+                        }
+                    });
+                });
+            }
+            setupAccordionGroup([
+                { toggleId: 'benchmarking-toggle', contentId: 'benchmarking-content' },
+                { toggleId: 'publicos-toggle', contentId: 'publicos-content' }
+            ]);
+
+            // --- Cursor Personalizado ---
+            // Cursor
+            if (window.matchMedia("(hover: hover)").matches) {
+                const cursorDot = document.querySelector('.cursor-dot');
+                const cursorOutline = document.querySelector('.cursor-outline');
+                const interactiveElements = document.querySelectorAll('a, button, .card, .timeline-item, .accordion-header');
+
+                window.addEventListener('mousemove', (e) => {
+                    const posX = e.clientX;
+                    const posY = e.clientY;
+                    cursorDot.style.left = `${posX}px`;
+                    cursorDot.style.top = `${posY}px`;
+                    cursorOutline.animate({ left: `${posX}px`, top: `${posY}px` }, { duration: 500, fill: 'forwards' });
+                });
+
+                interactiveElements.forEach(el => {
+                    el.addEventListener('mouseenter', () => cursorOutline.classList.add('hover'));
+                    el.addEventListener('mouseleave', () => cursorOutline.classList.remove('hover'));
+                });
+            }
+
+            // --- Animaciones de Revelado en Scroll ---
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = parseInt(entry.target.style.transitionDelay) || 0;
+                        setTimeout(() => {
+                            entry.target.classList.add('reveal-visible');
+                        }, delay);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            revealElements.forEach(el => observer.observe(el));
+
+            // --- Marcar enlace activo del menú ---
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('#nav-links a.nav-link');
+
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                const linkPage = href.split('/').pop().split('#')[0];
+                if (linkPage === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+
+            // --- Ocultar menú al hacer scroll ---
+            let lastScrollTop = 0;
+            const navbar = document.getElementById('main-nav');
+            const navbarHeight = navbar.offsetHeight;
+
+            window.addEventListener('scroll', function() {
+                let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+                if (scrollTop > lastScrollTop && scrollTop > navbarHeight) {
+                    // Scroll Down
+                    navbar.classList.add('nav-hidden');
+                } else {
+                    // Scroll Up
+                    navbar.classList.remove('nav-hidden');
+                }
+                lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+            }, false);
+        });
+
+        // --- Script para el submenú de la página ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const pageNavLinks = document.querySelectorAll('#page-nav a');
+            const sections = document.querySelectorAll('section[id]');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '-80px 0px -50% 0px', // Activa cuando la sección está en el top 80px de la pantalla
+                threshold: 0
+            };
+
+            const sectionObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        pageNavLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+
+            // --- Script para las tarjetas DOFA (revelar al clic) ---
+            document.querySelectorAll('.dofa-cell').forEach(dofaCell => {
+                const toggleHeader = dofaCell.querySelector('.dofa-toggle-header');
+                const content = dofaCell.querySelector('.dofa-content');
+
+                // Asegurarse de que el contenido esté oculto inicialmente
+                content.classList.remove('active-content');
+                dofaCell.classList.remove('card-active');
+
+                toggleHeader.addEventListener('click', () => {
+                    const isActive = content.classList.contains('active-content');
+
+                    // Cerrar todas las otras tarjetas DOFA abiertas
+                    document.querySelectorAll('.dofa-cell').forEach(otherDofaCell => {
+                        if (otherDofaCell !== dofaCell) {
+                            otherDofaCell.querySelector('.dofa-content').classList.remove('active-content');
+                            otherDofaCell.classList.remove('card-active');
+                        }
+                    });
+
+                    // Alternar el estado de la tarjeta clicada
+                    content.classList.toggle('active-content');
+                    dofaCell.classList.toggle('card-active', !isActive);
+                });
+            });
+            // --- Script para las tarjetas de Conclusión (revelar al clic) ---
+            document.querySelectorAll('.conclusion-card').forEach(card => {
+                const toggleArea = card.querySelector('.toggle-content');
+                const content = card.querySelector('.conclusion-content');
+
+                // Asegurarse de que el contenido esté oculto inicialmente (CSS ya lo hace, pero para JS)
+                content.classList.remove('active-content');
+                card.classList.remove('card-active');
+
+                toggleArea.addEventListener('click', () => {
+                    const isActive = content.classList.contains('active-content');
+
+                    // Cerrar todas las otras tarjetas abiertas
+                    document.querySelectorAll('.conclusion-card').forEach(otherCard => {
+                        if (otherCard !== card) {
+                            otherCard.querySelector('.conclusion-content').classList.remove('active-content');
+                            otherCard.classList.remove('card-active');
+                        }
+                    });
+
+                    // Alternar el estado de la tarjeta clicada
+                    content.classList.toggle('active-content');
+                    card.classList.toggle('card-active', !isActive); // Añadir/quitar card-active basado en el estado
+                });
+            });
+
+            // --- Script para el botón del Informe de KPIs ---
+            const toggleBtn = document.getElementById('toggle-kpi-report-btn');
+            const reportContent = document.getElementById('kpi-report-content');
+
+            if (toggleBtn && reportContent) {
+                toggleBtn.addEventListener('click', () => {
+                    reportContent.classList.toggle('hidden');
+                    // Opcional: cambiar texto del botón
+                    toggleBtn.textContent = reportContent.classList.contains('hidden') ? 'Ver Informe de Evaluación' : 'Ocultar Informe';
+                });
+            }
+
+            // --- Script para el modelo 3D del LOGO en la introducción ---
+            const sceneIntro = document.getElementById('scene-intro');
+            if (sceneIntro) {
+                let rotXLogo = -10, rotYLogo = 0, isDownLogo = false, lastXLogo = 0, lastYLogo = 0;
+                let autoRotateAnimationIdLogo;
+                let autoRotateSpeedLogo = 0.1;
+                let isAutoRotatingLogo = true;
+
+                function updateLogo() {
+                    sceneIntro.style.transform = `rotateX(${rotXLogo}deg) rotateY(${rotYLogo}deg)`;
+                }
+
+                function animateAutoRotateLogo() {
+                    if (isAutoRotatingLogo && !isDownLogo) {
+                        rotYLogo += autoRotateSpeedLogo;
+                        updateLogo();
+                        autoRotateAnimationIdLogo = requestAnimationFrame(animateAutoRotateLogo);
+                    }
+                }
+
+                function startAutoRotate() {
+                    if (!isAutoRotatingLogo) {
+                        isAutoRotatingLogo = true;
+                        animateAutoRotateLogo();
+                    }
+                }
+
+                animateAutoRotateLogo(); // Iniciar animación
+
+                sceneIntro.addEventListener('pointerdown', (e) => {
+                    isDownLogo = true;
+                    lastXLogo = e.clientX;
+                    lastYLogo = e.clientY;
+                    sceneIntro.style.cursor = 'grabbing';
+                    isAutoRotatingLogo = false;
+                    cancelAnimationFrame(autoRotateAnimationIdLogo);
+                });
+
+                window.addEventListener('pointermove', (e) => {
+                    if (!isDownLogo) return;
+                    rotYLogo += (e.clientX - lastXLogo) * 0.25;
+                    rotXLogo -= (e.clientY - lastYLogo) * 0.25;
+                    rotXLogo = Math.max(-80, Math.min(80, rotXLogo));
+                    updateLogo();
+                    lastXLogo = e.clientX;
+                    lastYLogo = e.clientY;
+                });
+
+                window.addEventListener('pointerup', () => { isDownLogo = false; sceneIntro.style.cursor = 'grab'; setTimeout(startAutoRotate, 2000); });
+                updateLogo();
+            }
+
+            // --- Script para el nuevo gráfico de KPIs ---
+            const ctx = document.getElementById('kpiChart');
+            if (ctx) {
+                new Chart(ctx.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Proyectos en plataforma', 'Cumplimiento tiempos', 'Adopción plantillas', 'Reducción revisión', 'Reuniones efectivas'],
+                        datasets: [
+                            { label: 'Actual (%)', data: [62, 78, 54, 18, 75], backgroundColor: 'rgba(70, 147, 208, 0.8)', borderColor: 'rgba(70, 147, 208, 1)', borderWidth: 1, borderRadius: 4 },
+                            { label: 'Objetivo (%)', data: [100, 90, 95, 30, 100], backgroundColor: 'rgba(229, 231, 235, 0.8)', borderColor: 'rgba(209, 213, 219, 1)', borderWidth: 1, borderRadius: 4 }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { beginAtZero: true, max: 110, grid: { color: '#e5e7eb' }, ticks: { color: '#6B7280' } },
+                            x: { grid: { display: false }, ticks: { color: '#6B7280' } }
+                        },
+                        plugins: {
+                            legend: { labels: { color: '#111827' } },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) { return `${context.dataset.label}: ${context.formattedValue}%`; }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>         
+    </script>
+</body>
+</html>
